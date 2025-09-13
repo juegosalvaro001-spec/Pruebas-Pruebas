@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Contador en vivo</title>
+  <style>
+    body { display:flex; align-items:center; justify-content:center; height:100vh; font-family:sans-serif; background:#111; color:#fff }
+    .card { padding:20px; border-radius:12px; background:#222; text-align:center }
+    h1 { margin:0 0 10px }
+    #count { font-size:3rem; color:#4de176 }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Personas conectadas ahora mismo</h1>
+    <div id="count">0</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const countEl = document.getElementById('count');
+
+    socket.on('count', (n) => {
+      countEl.textContent = n;
+    });
+  </script>
+</body>
+</html>
